@@ -4,6 +4,8 @@ Put a researched answer, web search results or a picture of a web page into a [Q
 
 ![A document rendered with the extension](docs/example.png)
 
+[The rendered page](https://automatio-co.github.io/automatio-quarto/) and [its source](example.qmd).
+
 ## Install
 
 ```bash
