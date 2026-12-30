@@ -2,7 +2,7 @@
 -- Every result is saved in the folder `automatio-results` next to the document. The next render reads
 -- it from there, so it costs nothing and needs no key.
 
-local API = (os.getenv("AUTOMATIO_API_URL") or "https://automatio.ai") .. "/api/v1"
+local API = "https://automatio.ai/api/v1"
 local KEYS = "https://automatio.ai/integrations?tab=api-keys"
 local FOLDER = "automatio-results"
 local WAIT = tonumber(os.getenv("AUTOMATIO_WAIT_SECONDS") or "") or 600

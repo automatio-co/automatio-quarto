@@ -13,11 +13,15 @@ with socket.socket() as probe:
     port = probe.getsockname()[1]
 api = subprocess.Popen([sys.executable, str(HERE / "mock.py"), str(port), str(log)])
 quarto = shutil.which("quarto")
+script = site / "_extensions" / "automatio" / "automatio.lua"
+lua = script.read_text(encoding="utf-8")
+assert lua.count('"https://automatio.ai/api/v1"') == 1
+script.write_text(lua.replace("https://automatio.ai/api/v1", f"http://127.0.0.1:{port}/api/v1"), encoding="utf-8")
 
 
 def render(target, *more, key="test-key", **env):
     log.write_text("")
-    values = {**os.environ, "AUTOMATIO_API_URL": f"http://127.0.0.1:{port}", "AUTOMATIO_API_KEY": key, **env}
+    values = {**os.environ, "AUTOMATIO_API_URL": "http://127.0.0.1:1", "AUTOMATIO_API_KEY": key, **env}
     done = subprocess.run([quarto, "render", str(target), *more], env=values, capture_output=True, text=True, encoding="utf-8")
     assert done.returncode == 0, done.stdout + done.stderr
     return done.stdout + done.stderr, [json.loads(line) for line in log.read_text(encoding="utf-8").splitlines()]
