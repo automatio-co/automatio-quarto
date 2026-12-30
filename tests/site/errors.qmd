@@ -1,0 +1,9 @@
+---
+title: Errors
+---
+
+{{< automatio dance now >}}
+
+{{< automatio ask "please fail" >}}
+
+{{< automatio ask "please ask me" >}}

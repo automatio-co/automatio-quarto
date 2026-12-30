@@ -1,0 +1,16 @@
+---
+title: "Automatio in a document"
+format: html
+---
+
+## An answer from an AI agent
+
+{{< automatio ask "Which are the three newest stable releases of Quarto, and when did each come out? A short table." >}}
+
+## Pages from the web
+
+{{< automatio search "Quarto extensions gallery" limit=3 >}}
+
+## A page as a picture
+
+{{< automatio screenshot https://quarto.org width=1280 height=720 caption="The Quarto home page" >}}

@@ -1,0 +1,11 @@
+---
+title: Test
+---
+
+{{< automatio ask 'What is the capital of France? "Quoted" and ünï' >}}
+
+{{< automatio search "quarto news" limit=3 >}}
+
+{{< automatio screenshot https://example.com width=800 height=600 caption="The example page" >}}
+
+A picture in a line: {{< automatio screenshot https://example.org >}}
