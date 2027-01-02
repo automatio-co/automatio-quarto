@@ -162,6 +162,22 @@ local function search(query, kwargs)
   return pandoc.Blocks({ pandoc.BulletList(items) }), record
 end
 
+-- An agent can begin with a remark about its work. A line === TEXT === separates that from the answer.
+local function text_only(answer)
+  local before, after = {}, nil
+  for line in (answer:gsub("\r\n", "\n") .. "\n"):gmatch("(.-)\n") do
+    if after then
+      after[#after + 1] = line
+    elseif line:upper():match("^[%s%*`]*===+%s*TEXT%s*===+[%s%*`]*$") then
+      after = {}
+    else
+      before[#before + 1] = line
+    end
+  end
+  local rest = after and table.concat(after, "\n") or ""
+  return rest:match("%S") and rest or table.concat(before, "\n")
+end
+
 local function ask(question, kwargs)
   local record = saved("ask", question, text(kwargs.model), function(record, save)
     if not record.job then
@@ -169,7 +185,8 @@ local function ask(question, kwargs)
         or ("quarto-" .. pandoc.utils.sha1(question .. os.time() .. tostring({}) .. os.clock()):sub(1, 32))
       save()
       record.job = request("POST", "/agent", {
-        goal = question .. "\n\nAnswer in Markdown for a document. Start with the answer. Name the sources you used with their links.",
+        goal = question .. "\n\nAnswer in Markdown for a document. Start with the answer. Name the sources you used with their links. "
+          .. "Write a line that holds only === TEXT === directly before the answer: what stands above it is not used.",
         idempotencyKey = record.request,
         model = text(kwargs.model) ~= "" and text(kwargs.model) or nil,
       }).jobId
@@ -183,7 +200,7 @@ local function ask(question, kwargs)
         if type(task.resultWithheld) == "string" then
           stop("the answer uses private Google data and is only in your chats at https://automatio.ai")
         end
-        record.answer = task.result or ""
+        record.answer = text_only(task.result or "")
         record.unfinished = type(task.stoppedEarly) == "string" and task.stoppedEarly or nil
         return
       elseif task.status == "awaiting_input" then

@@ -59,7 +59,7 @@ class Api(BaseHTTPRequestHandler):
                 return self.reply(200, {"success": True, "jobId": job, "status": "failed", "error": "The model stopped."})
             if "please ask" in goal:
                 return self.reply(200, {"success": True, "jobId": job, "status": "awaiting_input"})
-            return self.reply(200, {"success": True, "jobId": job, "status": "completed", "result": "## Short answer\n\nParis is the capital of **France**.\n\n<script>alert(1)</script>\n\n- Source: [Example](https://example.com)"})
+            return self.reply(200, {"success": True, "jobId": job, "status": "completed", "result": "I have the facts. Here is the text:\n\n=== TEXT ===\n\n## Short answer\n\nParis is the capital of **France**.\n\n<script>alert(1)</script>\n\n- Source: [Example](https://example.com)"})
         self.reply(404, {"success": False, "error": "Not found."})
     def log_message(self, *_):
         pass
